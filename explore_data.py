@@ -1,4 +1,5 @@
 import requests
+import pandas as pd 
 
 url = "https://api.open-meteo.com/v1/forecast"
 
@@ -12,5 +13,13 @@ params = {
 response = requests.get(url, params=params)
 data = response.json()
 
-print(response.url)
-print(data)
+hourly = data["hourly"]
+
+df = pd.DataFrame({
+    "time": hourly["time"],
+    "temperature_2m": hourly["temperature_2m"]
+})
+
+df["time"] = pd.to_datetime(df["time"])
+print(df.dtypes)
+print(df)
